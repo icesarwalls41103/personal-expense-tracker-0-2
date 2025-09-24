@@ -1,0 +1,89 @@
+import calendar
+
+# === SETTINGS ===
+monthly_income = 6000
+monthly_savings_goal = 1000
+year = 2025
+month = 1  # January
+
+# === Fixed Categories & Expenses ===
+fixed_expenses = [
+    {"description": "Groceries", "amount": 100, "category": "Groceries"},
+    {"description": "Rent", "amount": 1500, "category": "Rent"},
+    {"description": "Utilities", "amount": 500, "category": "Utilities"},
+    {"description": "Car Note + Insurance", "amount": 400, "category": "Car"},
+    {"description": "Health Insurance", "amount": 117, "category": "Health"},
+    {"description": "Phone Bill", "amount": 250, "category": "Phone"},
+]
+
+# === Assign a date to each expense (1st of month) ===
+for exp in fixed_expenses:
+    exp["date"] = f"{year}-{month:02d}-01"
+
+# === Calculate Totals ===
+def calculate_summary():
+    total_expenses = sum(exp["amount"] for exp in fixed_expenses)
+    remaining_balance = monthly_income - total_expenses
+
+    if remaining_balance >= monthly_savings_goal:
+        savings = monthly_savings_goal
+        remaining_balance -= savings
+    else:
+        savings = max(0, remaining_balance)
+        remaining_balance = 0
+
+    return total_expenses, savings, remaining_balance
+
+# === Menu System ===
+def show_menu():
+    print("\n*** Personal Finance Tracker Menu ***")
+    print("1) View calendar and monthly income summary")
+    print("2) View all fixed expenses")
+    print("3) View savings and remaining balance")
+    print("4) View detailed expense breakdown")
+    print("5) Quit program")
+
+def show_calendar():
+    month_name = calendar.month_name[month]
+    print(f"\n========== {month_name.upper()} {year} ==========")
+    print(calendar.month(year, month))
+    print(f"Monthly Income: ${monthly_income:.2f}\n")
+
+def show_expenses():
+    print("\n--- Fixed Expenses ---")
+    for exp in fixed_expenses:
+        print(f"{exp['description']} - ${exp['amount']} ({exp['category']})")
+
+def show_savings_and_balance():
+    total_expenses, savings, remaining_balance = calculate_summary()
+    print("\n--- Monthly Financial Summary ---")
+    print(f"Total Expenses: ${total_expenses:.2f}")
+    print(f"Savings Added: ${savings:.2f}")
+    print(f"Remaining Balance: ${remaining_balance:.2f}")
+
+def show_expense_breakdown():
+    print("\n--- Expense Breakdown ---")
+    for exp in fixed_expenses:
+        print(f"{exp['date']}: {exp['description']} - ${exp['amount']} ({exp['category']})")
+
+# === Main Program Loop ===
+
+simulated_choices = ["1", "2", "3", "4", "5"]  # Simulate all menu options in order
+
+for choice in simulated_choices:
+    show_menu()
+    print(f"Simulated choice: {choice}")
+
+    if choice == "1":
+        show_calendar()
+    elif choice == "2":
+        show_expenses()
+    elif choice == "3":
+        show_savings_and_balance()
+    elif choice == "4":
+        show_expense_breakdown()
+    elif choice == "5":
+        print("Exiting program. Goodbye!")
+        break
+    else:
+        print("Invalid option. Please enter a number from 1 to 5.")
